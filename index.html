@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="th" data-region="TH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Thailand 2026 Import Duty &amp; 7% VAT Calculator (Post-THB 1,500 Exemption Abolition): Thai Customs e-Import order, whole-Baht truncation, statutory book VAT exemption, and deemed 1% insurance / 10% postal freight — 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Thailand Import Duty &amp; 7% VAT Calculator (2026)">
+  <meta property="og:description" content="Exact BigInt satang calculator for Thailand 2026 cross-border parcel Import Duty &amp; 7% VAT under Customs Notification No. 219/2568 (CIF &gt; THB 1.00).">
+  <title>Thailand Import Duty &amp; 7% VAT Calculator (2026)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="TH">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.27 6.96 12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>
+          <strong id="appTitle" data-text="appTitle">คำนวณภาษีนำเข้าและ VAT 7% ประเทศไทย</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">TH · 2026 ศุลกากร + VAT 7%</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langToggleBtn" type="button" class="icon-btn" aria-label="เปลี่ยนภาษาเป็นภาษาอังกฤษ" data-aria-label="ariaLangToggle" data-text="langToggleLabel">EN</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="เลิกทำ" data-aria-label="ariaUndo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="ทำซ้ำ" data-aria-label="ariaRedo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="แชร์ลิงก์แอป" data-aria-label="ariaShare">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="ช่วยเหลือและตั้งค่า" data-aria-label="ariaHelp" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">หมายเหตุ: พ้นช่วงปีภาษีอ้างอิง 2026 แล้ว โปรดตรวจสอบอัตราอากรขาเข้าและประกาศกรมศุลกากรล่าสุดที่ customs.go.th</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">ไม่สามารถอ่านข้อมูลที่บันทึกไว้หรือข้อมูลมาจากเวอร์ชันใหม่กว่า กำลังใช้ค่าเริ่มต้น</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">รีเซ็ตข้อมูลบันทึก</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">เกิดข้อผิดพลาดที่ไม่คาดคิด โปรดรีเซ็ตค่าหรือโหลดหน้าใหม่</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">รีเซ็ต</button>
+    </div>
+
+    <nav class="mobile-tabs" role="tablist" aria-label="หมวดหมู่เครื่องคำนวณ" data-aria-label="ariaMobileTabs">
+      <button id="tabBtnResult" type="button" role="tab" aria-selected="true" aria-controls="panelResult" tabindex="0" class="tab-btn is-active" data-tab="result" data-text="tabResult">ผลลัพธ์</button>
+      <button id="tabBtnInput" type="button" role="tab" aria-selected="false" aria-controls="panelInput" tabindex="-1" class="tab-btn" data-tab="input" data-text="tabInput">กรอกข้อมูล</button>
+      <button id="tabBtnDetail" type="button" role="tab" aria-selected="false" aria-controls="panelDetail" tabindex="-1" class="tab-btn" data-tab="detail" data-text="tabDetail">รายละเอียด</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section id="panelResult" class="card hero-card" role="tabpanel" aria-labelledby="tabBtnResult" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">ภาษีศุลกากรและ VAT 7% รวมที่ต้องชำระ (2026)</span>
+          <span id="statusPill" class="status-pill" data-status="warn">ต้องเสียภาษีนำเข้า (CIF &gt; ฿1.00)</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">฿453.00</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">CIF ฿1,160.00 · อากร 30% + VAT 7%</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barCifLabel">ราคาประเมิน CIF</span>
+            <div class="bar-track"><span id="barCifFill" class="bar-fill is-info"></span></div>
+            <strong id="barCifVal" class="bar-val num" dir="ltr">฿1,160.00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barDutyLabel">อากรขาเข้า</span>
+            <div class="bar-track"><span id="barDutyFill" class="bar-fill is-warn"></span></div>
+            <strong id="barDutyVal" class="bar-val num" dir="ltr">฿348.00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barVatLabel">VAT 7%</span>
+            <div class="bar-track"><span id="barVatFill" class="bar-fill is-winner"></span></div>
+            <strong id="barVatVal" class="bar-val num accent-text" dir="ltr">฿105.00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barLandedLabel">ต้นทุนรวมสุทธิ</span>
+            <div class="bar-track"><span id="barLandedFill" class="bar-fill is-net"></span></div>
+            <strong id="barLandedVal" class="bar-val num" dir="ltr">฿1,603.00</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiDutyLabel">อากรขาเข้า (ปัดเศษบาท)</span>
+            <strong id="dutyOut" class="num" dir="ltr">฿348.00</strong>
+            <small id="dutySub" class="cell-sub num" dir="ltr">30% · คำนวณ ฿348.00</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiVatLabel">ภาษีมูลค่าเพิ่ม VAT 7%</span>
+            <strong id="vatOut" class="num accent-text" dir="ltr">฿105.00</strong>
+            <small id="vatSub" class="cell-sub num" dir="ltr">ฐาน VAT: ฿1,508.00</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiDeliveryLabel">ยอดชำระวันรับพัสดุ</span>
+            <strong id="deliveryOut" class="num" dir="ltr">฿453.00</strong>
+            <small id="deliverySub" class="cell-sub num" dir="ltr">ค่าขนส่ง/ไปรษณีย์: ฿0.00</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiLandedLabel">ต้นทุนรวมสุทธิ (เงินสดจริง)</span>
+            <strong id="landedOut" class="num accent-text" dir="ltr">฿1,603.00</strong>
+            <small id="landedSub" class="cell-sub num" dir="ltr">อัตราภาษีเทียบ CIF: 39.05%</small>
+          </div>
+        </div>
+
+        <div id="panelDetail" class="compare-box" role="tabpanel" aria-labelledby="tabBtnDetail" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">รายละเอียดการคำนวณแบบ e-Import ศุลกากร (2026)</strong>
+            <span class="trace-tag"><span data-text="traceLabel">เกณฑ์ที่ใช้งาน</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowCifLabel">ราคาประเมิน CIF (สินค้า + ประกัน + ค่าขนส่ง)</td>
+                <td id="rowCifOut" class="num" dir="ltr">฿1,160.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowCompDutyLabel">อากรขาเข้าก่อนปัดเศษ (ทศนิยม 2 ตำแหน่งสำหรับฐาน VAT)</td>
+                <td id="rowCompDutyOut" class="num" dir="ltr">฿348.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowVatBaseLabel">ฐานภาษี VAT (CIF + อากรขาเข้า 2 ตำแหน่ง)</td>
+                <td id="rowVatBaseOut" class="num" dir="ltr">฿1,508.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowCarrierFeeLabel">ค่าธรรมเนียมนำจ่าย/ไปรษณีย์ (แยกจากภาษี)</td>
+                <td id="rowCarrierFeeOut" class="num" dir="ltr">฿0.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowEffRateLabel">อัตราภาษีที่แท้จริงเทียบ CIF</td>
+                <td id="rowEffRateOut" class="num" dir="ltr">39.05%</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">คัดลอกสรุป</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">ส่งออก CSV</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">พิมพ์ A4</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">แชร์</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">รวมค่าที่กรอก</button>
+        </div>
+      </section>
+
+      <section id="panelInput" class="card input-card" role="tabpanel" aria-labelledby="tabBtnInput" data-panel="input">
+        <div class="card-head">
+          <strong data-text="inputsTitle">ข้อมูลพัสดุ พิกัดสินค้า และเงื่อนไขประเมิน CIF</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">รีเซ็ต</button>
+        </div>
+        <p id="inputValidationMsg" class="validation-msg" role="alert" hidden></p>
+
+        <div class="preset-row" role="group" aria-label="ตัวอย่างสถานการณ์" data-aria-label="ariaPresets">
+          <button id="presetApparelBtn" type="button" class="chip-btn is-active" data-text="presetApparel">เสื้อผ้า 30% (฿1,000)</button>
+          <button id="presetWatchBtn" type="button" class="chip-btn" data-text="presetWatch">นาฬิกา 5% (e-Import)</button>
+          <button id="presetBooksBtn" type="button" class="chip-btn" data-text="presetBooks">หนังสือ (ยกเว้น VAT)</button>
+          <button id="presetPostalBtn" type="button" class="chip-btn" data-text="presetPostal">ไปรษณีย์ (ค่าส่ง 10%)</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field span-2">
+            <span data-text="categoryLabel">หมวดสินค้า (อัตรา MFN ตัวอย่าง)</span>
+            <select id="categoryIn">
+              <option value="apparel" data-text="catApparel">เสื้อผ้า / เครื่องแต่งกาย (30% · HS 61–62)</option>
+              <option value="footwear" data-text="catFootwear">รองเท้า (30% · HS 6402.19.90)</option>
+              <option value="cosmetics" data-text="catCosmetics">เครื่องสำอาง / สกินแคร์ (30% · HS 3304)</option>
+              <option value="bags" data-text="catBags">กระเป๋าถือ / เป้สะพายหลัง (20% · HS 4202)</option>
+              <option value="toys" data-text="catToys">ของเล่น / เกม (10% · ตัวอย่าง HS 9503)</option>
+              <option value="supplements" data-text="catSupplements">วิตามิน / อาหารเสริม (10% · ตัวอย่าง HS 2106.90)</option>
+              <option value="watches" data-text="catWatches">นาฬิกาข้อมือ (5% · HS 9102.11.00)</option>
+              <option value="electronics_it" data-text="catElectronics">สมาร์ทโฟน / แท็บเล็ต / คอมพิวเตอร์ (0% · HS 8471/8517)</option>
+              <option value="books" data-text="catBooks">หนังสือสิ่งพิมพ์ (0% · HS 4901)</option>
+              <option value="custom" data-text="catCustom">กำหนดอัตราอากรเอง (0%–80% · HS/FTA)</option>
+            </select>
+          </label>
+          <label id="customDutyWrap" class="field span-2" hidden>
+            <span data-text="customDutyLabel">อัตราอากรขาเข้ากำหนดเอง (%, สูงสุด 80%)</span>
+            <input id="customDutyRateIn" type="text" inputmode="decimal" autocomplete="off" value="30.00">
+          </label>
+          <label class="field span-2">
+            <span data-text="vatTreatmentLabel">สถานะภาษีมูลค่าเพิ่ม (VAT)</span>
+            <select id="vatTreatmentIn">
+              <option value="standard_vat_7" data-text="vatStandardOpt">VAT มาตรฐาน 7% (พ.ร.ฎ. 799 &amp; 807)</option>
+              <option value="books_vat_exempt" data-text="vatBooksExemptOpt">ยกเว้น VAT 0% — หนังสือ/ตำราเรียน (มาตรา 81(1)(ฉ))</option>
+            </select>
+          </label>
+        </div>
+
+        <details class="sub-section" open>
+          <summary data-text="valuationSectionTitle">ราคาสินค้า ค่าขนส่ง และประกันภัย (CIF)</summary>
+          <div class="form-grid">
+            <label class="field span-2">
+              <span data-text="costLabel">ราคาสินค้า FOB (บาท)</span>
+              <input id="costIn" type="text" inputmode="decimal" autocomplete="off" value="1000.00">
+            </label>
+            <label class="field span-2">
+              <span data-text="freightModeLabel">วิธีคิดค่าขนส่ง (ประกาศ 16/2561 &amp; 223/2564)</span>
+              <select id="freightModeIn">
+                <option value="actual_documented" data-text="freightActualOpt">มีหลักฐานค่าขนส่งจริง (บาท)</option>
+                <option value="postal_deemed_10pct" data-text="freightDeemedOpt">ไปรษณีย์ไม่มีหลักฐาน (ประเมิน 10% ของ FOB)</option>
+              </select>
+            </label>
+            <label id="freightWrap" class="field span-2">
+              <span data-text="freightLabel">ค่าขนส่งจริงตามหลักฐาน (บาท)</span>
+              <input id="freightIn" type="text" inputmode="decimal" autocomplete="off" value="150.00">
+            </label>
+            <label class="field span-2">
+              <span data-text="insuranceModeLabel">วิธีคิดค่าประกันภัย</span>
+              <select id="insuranceModeIn">
+                <option value="deemed_1pct" data-text="insDeemedOpt">ไม่มีประกัน/ไม่มีหลักฐาน (ประเมิน 1% ของ FOB)</option>
+                <option value="actual_documented" data-text="insActualOpt">มีหลักฐานเบี้ยประกันภัยจริง (&gt; ฿0)</option>
+              </select>
+            </label>
+            <label id="actualInsWrap" class="field span-2" hidden>
+              <span data-text="actualInsLabel">ค่าประกันภัยจริงตามหลักฐาน (บาท)</span>
+              <input id="actualInsuranceIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+          </div>
+        </details>
+
+        <details class="sub-section">
+          <summary data-text="feesSectionTitle">ค่าธรรมเนียมผู้ขนส่งเพิ่มเติม (ไม่ใช่ภาษี)</summary>
+          <div class="form-grid">
+            <label class="field span-2">
+              <span data-text="carrierFeeLabel">ค่าดำเนินการไปรษณีย์/ขนส่ง (บาท เช่น ไปรษณีย์ไทย ฿20)</span>
+              <input id="carrierFeeIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="helpDialog" class="help-dialog">
+    <div class="dialog-head">
+      <strong data-text="helpTitle">ช่วยเหลือ แหล่งอ้างอิงกฎหมาย และการบันทึกในเครื่อง</strong>
+      <button id="closeHelpBtn" type="button" class="btn-secondary" data-text="closeBtn">ปิด</button>
+    </div>
+    <div class="dialog-body">
+      <div class="storage-controls">
+        <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalLabel">บันทึกค่าที่กรอกไว้ในเบราว์เซอร์นี้</button>
+        <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">ล้างข้อมูลที่บันทึก</button>
+      </div>
+      <h3 data-text="sourcesTitle">แหล่งอ้างอิงกฎหมายหลักปี 2026 และข้อจำกัด</h3>
+      <p data-text="sourcesBody"></p>
+      <!-- web:install -->
+      <h3 data-text="updates">อัปเดตและไฟล์ใช้งานออฟไลน์</h3>
+      <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">ตรวจสอบอัปเดต</button>
+      <p data-text="browserUpdates">เว็บแอปนี้แคชไฟล์อัตโนมัติเพื่อใช้งานออฟไลน์ได้ทันที</p>
+      <p id="updateStatus" class="muted" role="status"></p>
+      <a id="offline" class="btn-secondary" href="./offline.html" download="th-import-duty-offline.html" data-text="offlineLink">ดาวน์โหลดไฟล์ HTML ออฟไลน์</a>
+      <p data-text="downloadHelp">ไฟล์เดี่ยวใช้งานออฟไลน์พร้อม SHA-256 CSP (ไม่ต้องต่ออินเทอร์เน็ต)</p>
+      <div id="versions" hidden>
+        <p id="versionNotice"></p>
+        <p id="activeVersion"></p>
+        <ul id="pastVersions"></ul>
+        <a id="allVersions" href="./history/">All versions</a>
+      </div>
+      <!-- /web:install -->
+      <p class="license-row">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=th-import-duty" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </p>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="btn-ghost" hidden data-text="undoBtn">เลิกทำ</button>
+  </div>
+</body>
+</html>

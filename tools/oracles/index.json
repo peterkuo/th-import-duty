@@ -1,0 +1,1296 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "th-import-duty",
+  "cases": [
+    {
+      "id": "th-01-apparel-30-post2026-abolition",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-NOTIF-219-2568",
+        "TH-RD-799",
+        "TH-REV-79-2",
+        "TH-RULING-0811-6268",
+        "TH-EIMPORT-131"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 1: Apparel 30%, Cost 1000 + Freight 150 + Deemed 1% Ins 10 = CIF 1160; Duty 348; VAT base 1508 -> floor(105.56) = 105; Tax 453; Landed 1603"
+      ],
+      "input": {
+        "category": "apparel",
+        "customDutyRatePct": "30.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "1000.00",
+        "freightMode": "actual_documented",
+        "freightThb": "150.00",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "cifSatang": "116000",
+        "isDeMinimisExempt": "0",
+        "computedDutySatang": "34800",
+        "payableDutySatang": "34800",
+        "vatBaseSatang": "150800",
+        "payableVatSatang": "10500",
+        "totalCustomsTaxSatang": "45300",
+        "totalPayableAtDeliverySatang": "45300",
+        "totalLandedCostSatang": "160300"
+      }
+    },
+    {
+      "id": "th-02-truncation-exact-satang-vat-base",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-NOTIF-219-2568",
+        "TH-EIMPORT-131",
+        "TH-RULING-0811-6268"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 2: CIF 12545.50; computedDuty 3763.65 -> payableDuty 3763; VAT base 16309.15 -> floor(1141.6405)=1141; Tax 4904; Landed 17334.50"
+      ],
+      "input": {
+        "category": "apparel",
+        "customDutyRatePct": "30.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "11500.00",
+        "freightMode": "actual_documented",
+        "freightThb": "930.50",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "cifSatang": "1254550",
+        "isDeMinimisExempt": "0",
+        "computedDutySatang": "376365",
+        "payableDutySatang": "376300",
+        "vatBaseSatang": "1630915",
+        "payableVatSatang": "114100",
+        "totalCustomsTaxSatang": "490400",
+        "totalLandedCostSatang": "1733450"
+      }
+    },
+    {
+      "id": "th-03-de-minimis-exact-1thb-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-NOTIF-219-2568",
+        "TH-NOTIF-16-2561"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 3: Cost 0.99 + deemed 1% ins 0.01 = determined CIF 1.00 <= 1.00 -> de minimis exempt; Tax 0; Landed 0.99"
+      ],
+      "input": {
+        "category": "apparel",
+        "customDutyRatePct": "30.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "0.99",
+        "freightMode": "actual_documented",
+        "freightThb": "0.00",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "cifSatang": "100",
+        "isDeMinimisExempt": "1",
+        "computedDutySatang": "0",
+        "payableDutySatang": "0",
+        "vatBaseSatang": "0",
+        "payableVatSatang": "0",
+        "totalCustomsTaxSatang": "0",
+        "totalLandedCostSatang": "99"
+      }
+    },
+    {
+      "id": "th-04-de-minimis-101thb-taxable-trunc0",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-NOTIF-219-2568",
+        "TH-EIMPORT-131",
+        "TH-RULING-0811-6268"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4: Cost 1.00 + deemed 1% ins 0.01 = CIF 1.01 > 1.00 -> exits de minimis; computedDuty 0.30, VAT base 1.31, both truncate to 0"
+      ],
+      "input": {
+        "category": "apparel",
+        "customDutyRatePct": "30.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "1.00",
+        "freightMode": "actual_documented",
+        "freightThb": "0.00",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "cifSatang": "101",
+        "isDeMinimisExempt": "0",
+        "computedDutySatang": "30",
+        "payableDutySatang": "0",
+        "vatBaseSatang": "131",
+        "payableVatSatang": "0",
+        "totalCustomsTaxSatang": "0",
+        "totalLandedCostSatang": "100"
+      }
+    },
+    {
+      "id": "th-05-electronics-0pct-actual-ins-vat7",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-TARIFF-PORTAL",
+        "TH-RD-799",
+        "TH-REV-79-2"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5: Electronics 0% duty, CIF 15700, Duty 0, VAT 1099, Landed 16799"
+      ],
+      "input": {
+        "category": "electronics_it",
+        "customDutyRatePct": "0.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "15000.00",
+        "freightMode": "actual_documented",
+        "freightThb": "500.00",
+        "insuranceMode": "actual_documented",
+        "actualInsuranceThb": "200.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "cifSatang": "1570000",
+        "isDeMinimisExempt": "0",
+        "computedDutySatang": "0",
+        "payableDutySatang": "0",
+        "vatBaseSatang": "1570000",
+        "payableVatSatang": "109900",
+        "totalCustomsTaxSatang": "109900",
+        "totalLandedCostSatang": "1679900"
+      }
+    },
+    {
+      "id": "th-06-bags-20pct-carrier-fee-separated",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-TARIFF-PORTAL",
+        "TH-NOTIF-219-2568",
+        "TH-RULING-0811-6268"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 6: Bags 20%, CIF 8680, Duty 1736, VAT 729, Customs Tax 2465, + THB 20 carrier fee = 2485 payable at delivery, Landed 11085"
+      ],
+      "input": {
+        "category": "bags",
+        "customDutyRatePct": "20.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "8000.00",
+        "freightMode": "actual_documented",
+        "freightThb": "600.00",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "20.00"
+      },
+      "expected": {
+        "cifSatang": "868000",
+        "computedDutySatang": "173600",
+        "payableDutySatang": "173600",
+        "vatBaseSatang": "1041600",
+        "payableVatSatang": "72900",
+        "totalCustomsTaxSatang": "246500",
+        "totalPayableAtDeliverySatang": "248500",
+        "totalLandedCostSatang": "1108500"
+      }
+    },
+    {
+      "id": "th-07-p0-eimport-watch-5pct-vat-1922",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-EIMPORT-131",
+        "TH-RULING-0811-6268",
+        "TH-TARIFF-PORTAL"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 7 (Codex P0-01): CIF 26150, computedDuty 1307.50, VAT base 27457.50 (NOT 27457), rawVAT 1922.025 -> payableVAT 1922, payableDuty 1307, Tax 3229, Landed 29379"
+      ],
+      "input": {
+        "category": "watches",
+        "customDutyRatePct": "5.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "25000.00",
+        "freightMode": "actual_documented",
+        "freightThb": "800.00",
+        "insuranceMode": "actual_documented",
+        "actualInsuranceThb": "350.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "cifSatang": "2615000",
+        "computedDutySatang": "130750",
+        "payableDutySatang": "130700",
+        "vatBaseSatang": "2745750",
+        "payableVatSatang": "192200",
+        "totalCustomsTaxSatang": "322900",
+        "totalLandedCostSatang": "2937900"
+      }
+    },
+    {
+      "id": "th-08-p0-books-statutory-vat-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-REV-81",
+        "TH-RULING-0811-P1503"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 8 (Codex P0-02): Qualifying books 0% duty + statutory VAT exempt -> Tax 0, Landed 1150"
+      ],
+      "input": {
+        "category": "books",
+        "customDutyRatePct": "0.00",
+        "vatTreatment": "books_vat_exempt",
+        "costThb": "1000.00",
+        "freightMode": "actual_documented",
+        "freightThb": "150.00",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "cifSatang": "116000",
+        "isDeMinimisExempt": "0",
+        "computedDutySatang": "0",
+        "payableDutySatang": "0",
+        "vatBaseSatang": "0",
+        "payableVatSatang": "0",
+        "totalCustomsTaxSatang": "0",
+        "totalLandedCostSatang": "115000"
+      }
+    },
+    {
+      "id": "th-09-p1-postal-deemed-10pct-freight",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-NOTIF-16-2561",
+        "TH-NOTIF-223-2564",
+        "TH-NOTIF-219-2568"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 9 (Codex P1-01): Cost 2000 + deemed 10% postal freight 200 + deemed 1% ins 20 = CIF 2220; Duty 666, VAT 202, Tax 868; Landed 2868 (deemed freight & ins excluded from cash outlay)"
+      ],
+      "input": {
+        "category": "apparel",
+        "customDutyRatePct": "30.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "2000.00",
+        "freightMode": "postal_deemed_10pct",
+        "freightThb": "0.00",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "customsFreightSatang": "20000",
+        "customsInsuranceSatang": "2000",
+        "cifSatang": "222000",
+        "payableDutySatang": "66600",
+        "vatBaseSatang": "288600",
+        "payableVatSatang": "20200",
+        "totalCustomsTaxSatang": "86800",
+        "totalLandedCostSatang": "286800"
+      }
+    },
+    {
+      "id": "th-10-half-up-deemed-1pct-boundary",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-NOTIF-16-2561",
+        "TH-EIMPORT-131"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 10: Cost 350.50 -> deemed 1% ins roundHalfUp(3.505)=3.51; CIF 403.51; computedDuty 40.35 -> payableDuty 40; VAT base 443.86 -> VAT 31; Tax 71; Landed 471.00"
+      ],
+      "input": {
+        "category": "toys",
+        "customDutyRatePct": "10.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "350.50",
+        "freightMode": "actual_documented",
+        "freightThb": "49.50",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "customsInsuranceSatang": "351",
+        "cifSatang": "40351",
+        "computedDutySatang": "4035",
+        "payableDutySatang": "4000",
+        "vatBaseSatang": "44386",
+        "payableVatSatang": "3100",
+        "totalCustomsTaxSatang": "7100",
+        "totalLandedCostSatang": "47100"
+      }
+    },
+    {
+      "id": "th-11-books-taxable-printed-matter-7pct",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-REV-79-2",
+        "TH-REV-81"
+      ],
+      "derivation": [
+        "Non-exempt printed matter (0% duty, standard 7% VAT): CIF 1160, Duty 0, VAT floor(81.20)=81, Landed 1231"
+      ],
+      "input": {
+        "category": "books",
+        "customDutyRatePct": "0.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "1000.00",
+        "freightMode": "actual_documented",
+        "freightThb": "150.00",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "cifSatang": "116000",
+        "payableDutySatang": "0",
+        "vatBaseSatang": "116000",
+        "payableVatSatang": "8100",
+        "totalCustomsTaxSatang": "8100",
+        "totalLandedCostSatang": "123100"
+      }
+    },
+    {
+      "id": "th-12-footwear-30pct-actual-ins-high",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-TARIFF-PORTAL",
+        "TH-RULING-0811-6268"
+      ],
+      "derivation": [
+        "Footwear HS 6402.19.90 30%: Cost 5000 + Freight 400 + Ins 100 = CIF 5500; Duty 1650; VAT base 7150 -> floor(500.50)=500; Tax 2150; Landed 7650"
+      ],
+      "input": {
+        "category": "footwear",
+        "customDutyRatePct": "30.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "5000.00",
+        "freightMode": "actual_documented",
+        "freightThb": "400.00",
+        "insuranceMode": "actual_documented",
+        "actualInsuranceThb": "100.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "cifSatang": "550000",
+        "payableDutySatang": "165000",
+        "vatBaseSatang": "715000",
+        "payableVatSatang": "50000",
+        "totalCustomsTaxSatang": "215000",
+        "totalLandedCostSatang": "765000"
+      }
+    },
+    {
+      "id": "th-13-cosmetics-30pct-small-parcel",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-NOTIF-219-2568",
+        "TH-EIMPORT-131"
+      ],
+      "derivation": [
+        "Cosmetics 30%: Cost 500 + Freight 80 + Deemed Ins 5 = CIF 585; computedDuty 175.50 -> payableDuty 175; VAT base 760.50 -> floor(53.235)=53; Tax 228; Landed 808"
+      ],
+      "input": {
+        "category": "cosmetics",
+        "customDutyRatePct": "30.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "500.00",
+        "freightMode": "actual_documented",
+        "freightThb": "80.00",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "cifSatang": "58500",
+        "computedDutySatang": "17550",
+        "payableDutySatang": "17500",
+        "vatBaseSatang": "76050",
+        "payableVatSatang": "5300",
+        "totalCustomsTaxSatang": "22800",
+        "totalLandedCostSatang": "80800"
+      }
+    },
+    {
+      "id": "th-14-toys-10pct-postal-deemed-freight",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-NOTIF-16-2561",
+        "TH-NOTIF-223-2564"
+      ],
+      "derivation": [
+        "Toys 10% with deemed 10% postal freight 150 + deemed 1% ins 15: CIF 1665; computedDuty 166.50 -> payableDuty 166; VAT base 1831.50 -> floor(128.205)=128; Tax 294; Landed 1794"
+      ],
+      "input": {
+        "category": "toys",
+        "customDutyRatePct": "10.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "1500.00",
+        "freightMode": "postal_deemed_10pct",
+        "freightThb": "0.00",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "cifSatang": "166500",
+        "computedDutySatang": "16650",
+        "payableDutySatang": "16600",
+        "vatBaseSatang": "183150",
+        "payableVatSatang": "12800",
+        "totalCustomsTaxSatang": "29400",
+        "totalLandedCostSatang": "179400"
+      }
+    },
+    {
+      "id": "th-15-supplements-10pct-carrier-fee",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-NOTIF-219-2568",
+        "TH-RULING-0811-6268"
+      ],
+      "derivation": [
+        "Supplements 10% + THB 20 carrier fee: CIF 3230; Duty 323; VAT base 3553 -> floor(248.71)=248; Tax 571; Delivery 591; Landed 3791"
+      ],
+      "input": {
+        "category": "supplements",
+        "customDutyRatePct": "10.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "3000.00",
+        "freightMode": "actual_documented",
+        "freightThb": "200.00",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "20.00"
+      },
+      "expected": {
+        "cifSatang": "323000",
+        "payableDutySatang": "32300",
+        "payableVatSatang": "24800",
+        "totalCustomsTaxSatang": "57100",
+        "totalPayableAtDeliverySatang": "59100",
+        "totalLandedCostSatang": "379100"
+      }
+    },
+    {
+      "id": "th-16-custom-0pct-fta-form-d",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-TARIFF-PORTAL",
+        "TH-RD-799"
+      ],
+      "derivation": [
+        "Custom 0% FTA rate: CIF 10600, Duty 0, VAT 742, Landed 11242"
+      ],
+      "input": {
+        "category": "custom",
+        "customDutyRatePct": "0.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "10000.00",
+        "freightMode": "actual_documented",
+        "freightThb": "500.00",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "dutyRateBps": "0",
+        "cifSatang": "1060000",
+        "payableDutySatang": "0",
+        "payableVatSatang": "74200",
+        "totalCustomsTaxSatang": "74200",
+        "totalLandedCostSatang": "1124200"
+      }
+    },
+    {
+      "id": "th-17-custom-15pct-mid-tier",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-TARIFF-PORTAL",
+        "TH-RULING-0811-6268"
+      ],
+      "derivation": [
+        "Custom 15% rate: CIF 4340, Duty 651, VAT base 4991 -> floor(349.37)=349, Tax 1000, Landed 5300"
+      ],
+      "input": {
+        "category": "custom",
+        "customDutyRatePct": "15.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "4000.00",
+        "freightMode": "actual_documented",
+        "freightThb": "300.00",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "dutyRateBps": "1500",
+        "cifSatang": "434000",
+        "payableDutySatang": "65100",
+        "payableVatSatang": "34900",
+        "totalCustomsTaxSatang": "100000",
+        "totalLandedCostSatang": "530000"
+      }
+    },
+    {
+      "id": "th-18-custom-80pct-max-estimator-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-TARIFF-PORTAL",
+        "TH-RULING-0811-6268"
+      ],
+      "derivation": [
+        "Custom 80% estimator cap: CIF 2220, Duty 1776, VAT base 3996 -> floor(279.72)=279, Tax 2055, Landed 4255"
+      ],
+      "input": {
+        "category": "custom",
+        "customDutyRatePct": "80.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "2000.00",
+        "freightMode": "actual_documented",
+        "freightThb": "200.00",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "dutyRateBps": "8000",
+        "cifSatang": "222000",
+        "payableDutySatang": "177600",
+        "payableVatSatang": "27900",
+        "totalCustomsTaxSatang": "205500",
+        "totalLandedCostSatang": "425500"
+      }
+    },
+    {
+      "id": "th-19-custom-fractional-bps-1250",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-EIMPORT-131",
+        "TH-RULING-0811-6268"
+      ],
+      "derivation": [
+        "Custom 12.50% (1250 bps): CIF 1010, computedDuty 126.25 -> payableDuty 126; VAT base 1136.25 -> floor(79.5375)=79; Tax 205; Landed 1205"
+      ],
+      "input": {
+        "category": "custom",
+        "customDutyRatePct": "12.50",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "1000.00",
+        "freightMode": "actual_documented",
+        "freightThb": "0.00",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "dutyRateBps": "1250",
+        "cifSatang": "101000",
+        "computedDutySatang": "12625",
+        "payableDutySatang": "12600",
+        "vatBaseSatang": "113625",
+        "payableVatSatang": "7900",
+        "totalCustomsTaxSatang": "20500",
+        "totalLandedCostSatang": "120500"
+      }
+    },
+    {
+      "id": "th-20-custom-books-vat-exempt-with-duty",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-REV-81",
+        "TH-RULING-0811-P1503"
+      ],
+      "derivation": [
+        "Custom 5% duty with statutory VAT exemption: CIF 2120, Duty 106, VAT 0, Tax 106, Landed 2206"
+      ],
+      "input": {
+        "category": "custom",
+        "customDutyRatePct": "5.00",
+        "vatTreatment": "books_vat_exempt",
+        "costThb": "2000.00",
+        "freightMode": "actual_documented",
+        "freightThb": "100.00",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "cifSatang": "212000",
+        "payableDutySatang": "10600",
+        "vatBaseSatang": "0",
+        "payableVatSatang": "0",
+        "totalCustomsTaxSatang": "10600",
+        "totalLandedCostSatang": "220600"
+      }
+    },
+    {
+      "id": "th-21-de-minimis-actual-ins-100-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-NOTIF-219-2568"
+      ],
+      "derivation": [
+        "Documented ins + freight: 0.80 + 0.10 + 0.10 = CIF 1.00 <= 1.00 -> exempt, Tax 0, Landed 1.00"
+      ],
+      "input": {
+        "category": "apparel",
+        "customDutyRatePct": "30.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "0.80",
+        "freightMode": "actual_documented",
+        "freightThb": "0.10",
+        "insuranceMode": "actual_documented",
+        "actualInsuranceThb": "0.10",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "cifSatang": "100",
+        "isDeMinimisExempt": "1",
+        "totalCustomsTaxSatang": "0",
+        "totalLandedCostSatang": "100"
+      }
+    },
+    {
+      "id": "th-22-de-minimis-actual-ins-101-taxable",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-NOTIF-219-2568",
+        "TH-EIMPORT-131"
+      ],
+      "derivation": [
+        "Documented ins + freight: 0.80 + 0.11 + 0.10 = CIF 1.01 > 1.00 -> taxable (truncates to 0), Landed 1.01"
+      ],
+      "input": {
+        "category": "apparel",
+        "customDutyRatePct": "30.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "0.80",
+        "freightMode": "actual_documented",
+        "freightThb": "0.11",
+        "insuranceMode": "actual_documented",
+        "actualInsuranceThb": "0.10",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "cifSatang": "101",
+        "isDeMinimisExempt": "0",
+        "computedDutySatang": "30",
+        "payableDutySatang": "0",
+        "vatBaseSatang": "131",
+        "payableVatSatang": "0",
+        "totalCustomsTaxSatang": "0",
+        "totalLandedCostSatang": "101"
+      }
+    },
+    {
+      "id": "th-23-vat-exact-baht-no-truncation",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-RD-799",
+        "TH-RULING-0811-6268"
+      ],
+      "derivation": [
+        "Exact integer Baht VAT: CIF 10100 * 7% = 707.00 exact, no fractional Baht dropped"
+      ],
+      "input": {
+        "category": "electronics_it",
+        "customDutyRatePct": "0.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "10000.00",
+        "freightMode": "actual_documented",
+        "freightThb": "0.00",
+        "insuranceMode": "actual_documented",
+        "actualInsuranceThb": "100.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "cifSatang": "1010000",
+        "payableDutySatang": "0",
+        "payableVatSatang": "70700",
+        "totalCustomsTaxSatang": "70700",
+        "totalLandedCostSatang": "1080700"
+      }
+    },
+    {
+      "id": "th-24-duty-099-satang-truncates-to-0-vat-uses-099",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-EIMPORT-131",
+        "TH-RULING-0811-6268"
+      ],
+      "derivation": [
+        "CIF 19.80 at 5% -> computedDuty 0.99 (truncates to payableDuty 0); VAT base = 19.80 + 0.99 = 20.79 -> floor(1.4553) = 1.00; Landed 20.61"
+      ],
+      "input": {
+        "category": "watches",
+        "customDutyRatePct": "5.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "19.00",
+        "freightMode": "actual_documented",
+        "freightThb": "0.61",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "cifSatang": "1980",
+        "computedDutySatang": "99",
+        "payableDutySatang": "0",
+        "vatBaseSatang": "2079",
+        "payableVatSatang": "100",
+        "totalCustomsTaxSatang": "100",
+        "totalLandedCostSatang": "2061"
+      }
+    },
+    {
+      "id": "th-25-postal-deemed-10pct-half-up-odd-cost",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-NOTIF-16-2561",
+        "TH-NOTIF-223-2564",
+        "TH-EIMPORT-131"
+      ],
+      "derivation": [
+        "Cost 123.45 -> deemed freight roundHalfUp(12.345)=12.35, deemed ins roundHalfUp(1.2345)=1.23 -> CIF 137.03; computedDuty 41.11 -> payable 41; VAT base 178.14 -> VAT 12; Tax 53; Landed 176.45"
+      ],
+      "input": {
+        "category": "apparel",
+        "customDutyRatePct": "30.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "123.45",
+        "freightMode": "postal_deemed_10pct",
+        "freightThb": "0.00",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "customsFreightSatang": "1235",
+        "customsInsuranceSatang": "123",
+        "cifSatang": "13703",
+        "computedDutySatang": "4111",
+        "payableDutySatang": "4100",
+        "vatBaseSatang": "17814",
+        "payableVatSatang": "1200",
+        "totalCustomsTaxSatang": "5300",
+        "totalLandedCostSatang": "17645"
+      }
+    },
+    {
+      "id": "th-26-zero-freight-actual-documented",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-NOTIF-16-2561",
+        "TH-RULING-0811-6268"
+      ],
+      "derivation": [
+        "Documented free shipping (0.00) + deemed 1% ins 5.00: CIF 505, Bags 20% Duty 101, VAT base 606 -> floor(42.42)=42, Tax 143, Landed 643"
+      ],
+      "input": {
+        "category": "bags",
+        "customDutyRatePct": "20.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "500.00",
+        "freightMode": "actual_documented",
+        "freightThb": "0.00",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "cifSatang": "50500",
+        "payableDutySatang": "10100",
+        "payableVatSatang": "4200",
+        "totalCustomsTaxSatang": "14300",
+        "totalLandedCostSatang": "64300"
+      }
+    },
+    {
+      "id": "th-27-large-luxury-watch-high-value",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-TARIFF-PORTAL",
+        "TH-RD-799"
+      ],
+      "derivation": [
+        "High-value watch 5%: Cost 200000 + Freight 2500 + Ins 1500 = CIF 204000; Duty 10200; VAT base 214200 -> VAT 14994 exact; Tax 25194; Landed 229194"
+      ],
+      "input": {
+        "category": "watches",
+        "customDutyRatePct": "5.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "200000.00",
+        "freightMode": "actual_documented",
+        "freightThb": "2500.00",
+        "insuranceMode": "actual_documented",
+        "actualInsuranceThb": "1500.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "cifSatang": "20400000",
+        "payableDutySatang": "1020000",
+        "vatBaseSatang": "21420000",
+        "payableVatSatang": "1499400",
+        "totalCustomsTaxSatang": "2519400",
+        "totalLandedCostSatang": "22919400"
+      }
+    },
+    {
+      "id": "th-28-carrier-fee-on-exempt-parcel",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TH-NOTIF-219-2568"
+      ],
+      "derivation": [
+        "De minimis exempt CIF 1.00 with optional THB 20 carrier fee: Customs Tax 0, Delivery payable 20.00, Landed 20.99"
+      ],
+      "input": {
+        "category": "apparel",
+        "customDutyRatePct": "30.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "0.99",
+        "freightMode": "actual_documented",
+        "freightThb": "0.00",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "20.00"
+      },
+      "expected": {
+        "cifSatang": "100",
+        "isDeMinimisExempt": "1",
+        "totalCustomsTaxSatang": "0",
+        "totalPayableAtDeliverySatang": "2000",
+        "totalLandedCostSatang": "2099"
+      }
+    },
+    {
+      "id": "th-29-jan01-2026-window-start",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-01-01",
+      "sourceRefs": [
+        "TH-NOTIF-219-2568",
+        "TH-RD-799"
+      ],
+      "derivation": [
+        "Effective window start 2026-01-01 (Notification 219/2568 effective date): Case 1 yields Tax 453, Landed 1603"
+      ],
+      "input": {
+        "category": "apparel",
+        "customDutyRatePct": "30.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "1000.00",
+        "freightMode": "actual_documented",
+        "freightThb": "150.00",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "cifSatang": "116000",
+        "payableDutySatang": "34800",
+        "payableVatSatang": "10500",
+        "totalCustomsTaxSatang": "45300",
+        "totalLandedCostSatang": "160300"
+      }
+    },
+    {
+      "id": "th-30-dec31-2026-window-end",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-12-31",
+      "sourceRefs": [
+        "TH-NOTIF-219-2568",
+        "TH-RD-807"
+      ],
+      "derivation": [
+        "Effective window end 2026-12-31 (under Royal Decree 807): Case 1 yields Tax 453, Landed 1603"
+      ],
+      "input": {
+        "category": "apparel",
+        "customDutyRatePct": "30.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "1000.00",
+        "freightMode": "actual_documented",
+        "freightThb": "150.00",
+        "insuranceMode": "deemed_1pct",
+        "actualInsuranceThb": "0.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "cifSatang": "116000",
+        "payableDutySatang": "34800",
+        "payableVatSatang": "10500",
+        "totalCustomsTaxSatang": "45300",
+        "totalLandedCostSatang": "160300"
+      }
+    },
+    {
+      "id": "th-31-sep30-rd799-boundary",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-09-30",
+      "sourceRefs": [
+        "TH-RD-799"
+      ],
+      "derivation": [
+        "Last day of Royal Decree No. 799 (2026-09-30): 7% VAT applies -> CIF 10100, VAT 707"
+      ],
+      "input": {
+        "category": "electronics_it",
+        "customDutyRatePct": "0.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "10000.00",
+        "freightMode": "actual_documented",
+        "freightThb": "0.00",
+        "insuranceMode": "actual_documented",
+        "actualInsuranceThb": "100.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "cifSatang": "1010000",
+        "payableVatSatang": "70700",
+        "totalCustomsTaxSatang": "70700",
+        "totalLandedCostSatang": "1080700"
+      }
+    },
+    {
+      "id": "th-32-oct01-rd807-boundary",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "th-customs-parcel-2026",
+      "evaluationDate": "2026-10-01",
+      "sourceRefs": [
+        "TH-RD-807"
+      ],
+      "derivation": [
+        "First day of Royal Decree No. 807 (2026-10-01): 7% VAT seamlessly continues -> CIF 10100, VAT 707"
+      ],
+      "input": {
+        "category": "electronics_it",
+        "customDutyRatePct": "0.00",
+        "vatTreatment": "standard_vat_7",
+        "costThb": "10000.00",
+        "freightMode": "actual_documented",
+        "freightThb": "0.00",
+        "insuranceMode": "actual_documented",
+        "actualInsuranceThb": "100.00",
+        "carrierFeeThb": "0.00"
+      },
+      "expected": {
+        "cifSatang": "1010000",
+        "payableVatSatang": "70700",
+        "totalCustomsTaxSatang": "70700",
+        "totalLandedCostSatang": "1080700"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,000.00",
+        null
+      ],
+      "min": "0",
+      "max": "1000000000",
+      "extra": [
+        [
+          "1000.00",
+          100000
+        ],
+        [
+          "0.99",
+          99
+        ],
+        [
+          "10000000.00",
+          1000000000
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "12.345",
+          null
+        ]
+      ],
+      "basis": "TH-IMPORT-DUTY-AMOUNT: Strict THB satang parser (2 decimals, ungrouped, unsigned, 0..10,000,000.00)"
+    },
+    "fields": {
+      "costField": {
+        "field": "costThb",
+        "outputId": "totalCustomsTaxSatang",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "1000.00",
+          45300
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0.00",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "10000000.01",
+            null
+          ],
+          [
+            "1,000.00",
+            null
+          ]
+        ],
+        "basis": "Goods cost (FOB) 0.01..10,000,000.00 THB (must be > 0)"
+      },
+      "freightField": {
+        "field": "freightThb",
+        "outputId": "cifSatang",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "150.00",
+          116000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-5.00",
+            null
+          ],
+          [
+            "1000000.01",
+            null
+          ]
+        ],
+        "basis": "Documented freight 0.00..1,000,000.00 THB"
+      },
+      "actualInsuranceField": {
+        "field": "actualInsuranceThb",
+        "outputId": "customsInsuranceSatang",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "0.00",
+          1000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "1000000.01",
+            null
+          ]
+        ],
+        "basis": "Documented insurance 0.00..1,000,000.00 THB (must be > 0 when insuranceMode is actual_documented)"
+      },
+      "carrierFeeField": {
+        "field": "carrierFeeThb",
+        "outputId": "totalPayableAtDeliverySatang",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "20.00",
+          47300
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "100000.01",
+            null
+          ]
+        ],
+        "basis": "Optional carrier/postal presentation fee 0.00..100,000.00 THB (excluded from CIF & VAT base)"
+      },
+      "customDutyRateField": {
+        "field": "customDutyRatePct",
+        "outputId": "totalCustomsTaxSatang",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "30.00",
+          45300
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "80.01",
+            null
+          ]
+        ],
+        "basis": "Custom HS/FTA duty rate 0.00%..80.00% (estimator cap)"
+      }
+    },
+    "boundaries": {
+      "dutyTruncationBoundary": {
+        "field": "freightThb",
+        "outputId": "payableDutySatang",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "149.98",
+          34700
+        ],
+        "at": [
+          "149.99",
+          34800
+        ],
+        "after": [
+          "150.00",
+          34800
+        ],
+        "basis": "Thai Customs whole-Baht duty truncation boundary (347.99 -> 347 vs 348.00 -> 348 THB)"
+      },
+      "vatTruncationBoundary": {
+        "field": "freightThb",
+        "outputId": "payableVatSatang",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "154.83",
+          10500
+        ],
+        "at": [
+          "154.84",
+          10600
+        ],
+        "after": [
+          "154.85",
+          10600
+        ],
+        "basis": "Thai Customs e-Import VAT base + whole-Baht truncation boundary (105.9996 -> 105 vs 106.0003 -> 106 THB)"
+      }
+    }
+  }
+}

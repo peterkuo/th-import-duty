@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "泰國 2026 跨境郵包與快遞進口關稅及 7% VAT 試算器（反映 2026-01-01 取消 THB 1,500 免稅額改為 CIF ≤ THB 1.00、海關 e-Import 兩位小數關稅計入 VAT 稅基與整泰銖截尾、書籍法定免 VAT 與推定運保費）之泰英雙語桌機雙欄、手機觸控與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵鼠、手機觸控與離線單檔",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "th-import-duty-2026",
+      "name": "輸入商品金額、運費模式（實付或郵包推定 10%）、保險模式（推定 1% 或實付）、品類／自訂關稅率、VAT 豁免狀態與選填郵政處理費，即時試算 2026 關稅、7% VAT、到貨應付額與實際落地成本並匯出 CSV／A4",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": { "min": [360, 740], "sample": [390, 844], "max": [1024, 1366] },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 44px，首屏即見 2026 合計稅款、免稅／課稅狀態與四項關鍵指標",
+          "fallback": "保留完整數值輸入、四組情境預設與純文字複製區",
+          "reason": "泰國跨境網購消費者在手機下單前或取件時核對海關稅金"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": { "min": [740, 360], "sample": [844, 390], "max": [1366, 1024] },
+          "dpr": [1],
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "any",
+          "css": { "min": [640, 480], "sample": [1280, 800], "max": [1920, 1080] },
+          "dpr": [1],
+          "minimum": "1280×800 左結果右輸入雙欄一屏收盡，支援鍵盤輸入、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對 CIF 估價、e-Import 順序與實際落地成本"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "amount": {
+    "digits": 2,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": 0,
+    "grouped": [
+      "1,000.00",
+      null
+    ],
+    "min": "0",
+    "max": "1000000000",
+    "extra": [
+      [
+        "1000.00",
+        100000
+      ],
+      [
+        "0.99",
+        99
+      ],
+      [
+        "10000000.00",
+        1000000000
+      ],
+      [
+        "-1.00",
+        null
+      ],
+      [
+        "12.345",
+        null
+      ]
+    ],
+    "basis": "TH-IMPORT-DUTY-AMOUNT: Strict THB satang parser (2 decimals, ungrouped, unsigned, 0..10,000,000.00)"
+  },
+  "fields": {
+    "costField": {
+      "field": "costThb",
+      "outputId": "totalCustomsTaxSatang",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        "1000.00",
+        45300
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "0.00",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "10000000.01",
+          null
+        ],
+        [
+          "1,000.00",
+          null
+        ]
+      ],
+      "basis": "Goods cost (FOB) 0.01..10,000,000.00 THB (must be > 0)"
+    },
+    "freightField": {
+      "field": "freightThb",
+      "outputId": "cifSatang",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        "150.00",
+        116000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-5.00",
+          null
+        ],
+        [
+          "1000000.01",
+          null
+        ]
+      ],
+      "basis": "Documented freight 0.00..1,000,000.00 THB"
+    },
+    "actualInsuranceField": {
+      "field": "actualInsuranceThb",
+      "outputId": "customsInsuranceSatang",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        "0.00",
+        1000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "1000000.01",
+          null
+        ]
+      ],
+      "basis": "Documented insurance 0.00..1,000,000.00 THB (must be > 0 when insuranceMode is actual_documented)"
+    },
+    "carrierFeeField": {
+      "field": "carrierFeeThb",
+      "outputId": "totalPayableAtDeliverySatang",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        "20.00",
+        47300
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "100000.01",
+          null
+        ]
+      ],
+      "basis": "Optional carrier/postal presentation fee 0.00..100,000.00 THB (excluded from CIF & VAT base)"
+    },
+    "customDutyRateField": {
+      "field": "customDutyRatePct",
+      "outputId": "totalCustomsTaxSatang",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        "30.00",
+        45300
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "80.01",
+          null
+        ]
+      ],
+      "basis": "Custom HS/FTA duty rate 0.00%..80.00% (estimator cap)"
+    }
+  },
+  "boundaries": {
+    "dutyTruncationBoundary": {
+      "field": "freightThb",
+      "outputId": "payableDutySatang",
+      "evaluationDate": "2026-06-15",
+      "before": [
+        "149.98",
+        34700
+      ],
+      "at": [
+        "149.99",
+        34800
+      ],
+      "after": [
+        "150.00",
+        34800
+      ],
+      "basis": "Thai Customs whole-Baht duty truncation boundary (347.99 -> 347 vs 348.00 -> 348 THB)"
+    },
+    "vatTruncationBoundary": {
+      "field": "freightThb",
+      "outputId": "payableVatSatang",
+      "evaluationDate": "2026-06-15",
+      "before": [
+        "154.83",
+        10500
+      ],
+      "at": [
+        "154.84",
+        10600
+      ],
+      "after": [
+        "154.85",
+        10600
+      ],
+      "basis": "Thai Customs e-Import VAT base + whole-Baht truncation boundary (105.9996 -> 105 vs 106.0003 -> 106 THB)"
+    }
+  }
+}
