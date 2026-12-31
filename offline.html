@@ -10,7 +10,7 @@
   <meta property="og:title" content="Thailand Import Duty &amp; 7% VAT Calculator (2026)">
   <meta property="og:description" content="Exact BigInt satang calculator for Thailand 2026 cross-border parcel Import Duty &amp; 7% VAT under Customs Notification No. 219/2568 (CIF &gt; THB 1.00).">
   <title>Thailand Import Duty &amp; 7% VAT Calculator (2026)</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VO2MZM55yTqYH2Tlr+QYtSkuEhAGN0QuYmzbV5qGERU=' 'sha256-bBodX+AOgFmCoWxbsd3r7M+pPbrdHIZTczeQxi9tZsA=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-e2Ols5qhD1FKDj7O/Kf0FK9pqMw5TlgGgoUzLWzitZQ=' 'sha256-+rsA4IfJYYdAhnv0C/tDcllYc1HUUOS7ht7YHCACjOw=' 'sha256-v4OExFT4gG0iP6JfJzLsJ2Qx5BWj67IstoxTlAAUpJY='; style-src 'sha256-HfyeMrABYDbUi/ESvgrRRvlsJzgOJQqnma0MKZKzxno='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ygKk0kfOO4kMb8Lrw1f1tyJwpFjssZFhUEyEz9ff7rY=' 'sha256-bBodX+AOgFmCoWxbsd3r7M+pPbrdHIZTczeQxi9tZsA=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-e2Ols5qhD1FKDj7O/Kf0FK9pqMw5TlgGgoUzLWzitZQ=' 'sha256-+rsA4IfJYYdAhnv0C/tDcllYc1HUUOS7ht7YHCACjOw=' 'sha256-v4OExFT4gG0iP6JfJzLsJ2Qx5BWj67IstoxTlAAUpJY='; style-src 'sha256-Y9MU/bJ3P5kpkgG46wMfisAFvtpJ8c/192+fss71P84='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -579,6 +579,27 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .icon-btn { min-width: var(--tap-min); min-height: var(--tap-min); }
 }
 
+
+/* Mobile 44px tap-target guardrail (WCAG / Verify Web App smoke) */
+@media (max-width: 860px) {
+  button,
+  select,
+  input[type="number"],
+  input[type="text"],
+  input[type="date"],
+  .icon-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-sm,
+  .chip,
+  .chip-btn,
+  .chip-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 @media print {
   body { padding: 0; background: #fff; }
   main { width: 100%; max-width: none; }
@@ -870,7 +891,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" class="btn-ghost" hidden data-text="undoBtn">เลิกทำ</button>
   </div>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
