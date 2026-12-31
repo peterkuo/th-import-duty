@@ -134,7 +134,8 @@ const messages = {
     toastSavedClear: 'ล้างข้อมูลที่บันทึกแล้ว',
     toastClearFailed: 'ไม่สามารถล้างข้อมูลบันทึกได้ โปรดลองใหม่',
     toastSaveFailed: 'ไม่สามารถบันทึกในเครื่องได้',
-    toastQuotaFail: 'พื้นที่จัดเก็บเต็มหรือถูกบล็อก ไม่สามารถบันทึกได้'
+    toastQuotaFail: 'พื้นที่จัดเก็บเต็มหรือถูกบล็อก ไม่สามารถบันทึกได้',
+    author: "TaiOne ออกเสียงคล้ายกับคำว่าไต้หวัน ถ้าคุณชอบเครื่องมือเล็ก ๆ เหล่านี้ ก็หวังว่าคุณจะชอบไต้หวันมากขึ้นอีกนิดด้วย"
   },
   en: {
     appTitle: 'Thailand Import Duty & 7% VAT Calculator',
@@ -269,7 +270,8 @@ const messages = {
     toastSavedClear: 'Saved data cleared',
     toastClearFailed: 'Could not clear saved data. Please retry.',
     toastSaveFailed: 'Could not save locally',
-    toastQuotaFail: 'Storage full or blocked — could not save'
+    toastQuotaFail: 'Storage full or blocked — could not save',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
   }
 };
 
